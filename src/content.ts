@@ -1,0 +1,51 @@
+// Prices and weights are sample values for the textile preview.
+export const collections = [
+  {
+    name: 'Marigold Checks',
+    image: 'textile-marigold-checks',
+    texture: 'Textured check',
+    pricePerMetre: 28,
+    gsm: 260,
+    description: 'Marigold yellow and magenta cross over black to form a bold, textured check.',
+  },
+  {
+    name: 'Vermillion',
+    image: 'textile-vermillion',
+    texture: 'Fine stripe',
+    pricePerMetre: 34,
+    gsm: 210,
+    description: 'Fine bands of orange, cream and green run across a vivid red ground.',
+  },
+  {
+    name: 'Drizzle',
+    image: 'textile-drizzle',
+    texture: 'Broken pinstripe',
+    pricePerMetre: 38,
+    gsm: 320,
+    description: 'Flecks of colour trace broken pinstripes across a dark charcoal ground.',
+  },
+  {
+    name: 'Jaipur Pink',
+    image: 'textile-jaipur-pink',
+    texture: 'Windowpane check',
+    pricePerMetre: 32,
+    gsm: 240,
+    description: 'Fine red lines frame blocks of rose, peach and pink in a windowpane check.',
+  },
+  {
+    name: 'Iris Stripes',
+    image: 'textile-iris-stripes',
+    texture: 'Herringbone stripe',
+    pricePerMetre: 26,
+    gsm: 180,
+    description: 'Bands of olive, pink and black show a fine herringbone pattern edged with red.',
+  },
+  {
+    name: 'Orbit',
+    image: 'textile-orbit',
+    texture: 'Spaced stripe',
+    pricePerMetre: 36,
+    gsm: 285,
+    description: 'Widely spaced stripes of blue, yellow, red and pink cross a near-black ground.',
+  },
+]

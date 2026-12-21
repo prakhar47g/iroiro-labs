@@ -1,0 +1,89 @@
+/* Collaboration archive and homepage selection */
+.project-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+.project-heading .link { flex-shrink: 0 }
+.archive .project-heading h1 { font-size: 13px }
+.filters { display: flex; flex-wrap: wrap; gap: 0 var(--gap) }
+.filters button { min-height: 44px; color: #626262 }
+.filters [aria-pressed="true"], .collaborations-page nav [aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px) var(--gap);
+}
+.project-card .photo { aspect-ratio: 4/5 }
+.project-card img { object-position: center 38%; transition: transform .6s ease }
+.project-caption {
+  display: grid;
+  margin-top: 12px;
+  gap: 2px;
+}
+.project-caption span:last-child, .project-copy h2 + span { color: #626262 }
+
+/* Project stories */
+.project-detail .project-heading { padding: var(--band) var(--gutter) clamp(32px, 4vw, 64px) }
+.project-spread, .single-photo, .project-copy, .project-studies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.project-spread img { aspect-ratio: 1; object-position: center 36% }
+.project-spread img + img { object-position: center top }
+.project-copy { gap: var(--gap) }
+.project-copy :is(h2, p), .next-project strong {
+  font: 400 clamp(20px, 2vw, 30px)/1.35 "Forma DJR Text", "Helvetica Neue", sans-serif;
+  letter-spacing: .01em;
+}
+.project-copy p { max-width: 42ch }
+.project-copy h2 { margin-bottom: 8px }
+.project-copy .link { margin-top: 20px }
+.project-studies { align-items: center; gap: var(--gap); padding-inline: var(--gutter) }
+.project-studies img { max-height: 85svh; object-fit: contain }
+.project-studies img:only-child { grid-column: 1/-1; width: min(100%, 900px); justify-self: center }
+.single-photo { align-items: center }
+.single-photo .project-spread, .single-photo .project-copy { grid-template-columns: 1fr }
+.single-photo .project-spread img { aspect-ratio: 4/5; object-position: center }
+.single-photo .project-copy { padding-inline: 6vw }
+.single-photo .project-copy p { font-size: clamp(16px, 1.4vw, 22px) }
+.project-end, .next-project { display: flex; align-items: center; gap: var(--gap) }
+.project-end { justify-content: space-between }
+.next-project img { width: clamp(80px, 9vw, 136px); aspect-ratio: 4/5 }
+.next-project strong { display: block; margin-top: 8px }
+@media (hover:hover) {
+  .project-card:hover img { transform: scale(1.025) }
+  .filters button:hover, .next-project:hover strong { text-decoration: underline }
+}
+@media (max-width: 1020px) {
+  .project-heading { flex-direction: column; align-items: start; gap: 12px; padding-bottom: 20px }
+  .project-detail .project-heading { padding-block: 24px 32px; flex-direction: column-reverse }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .project-copy, .single-photo, #projects .project-grid { grid-template-columns: 1fr }
+  .project-heading h1 { font-size: clamp(34px, 8.4vw, 54px) }
+  .project-detail .project-heading { padding-block: 12px 28px }
+  .single-photo .project-copy { padding-inline: var(--gutter) }
+  .project-copy h2 { margin-bottom: 2px }
+  .project-copy p { font-size: 18px }
+  .project-end { align-items: start; flex-direction: column-reverse; gap: 24px }
+  .next-project { width: 100% }
+  .next-project span { flex: 1 }
+}
+@media (max-width: 540px) {
+  .project-studies { grid-template-columns: 1fr }
+  .archive .project-caption { margin-top: 8px }
+  .project-detail article:not(.single-photo) { display: flex; flex-direction: column }
+  .project-detail article:not(.single-photo) .project-spread { display: contents }
+  .project-spread img:first-child { aspect-ratio: 4/5 }
+  .project-spread img + img { order: 1; padding-inline: var(--gutter); aspect-ratio: auto }
+  .project-studies { order: 2; margin-top: var(--gap) }
+  .filters { width: 100%; justify-content: space-between; column-gap: 8px }
+}
