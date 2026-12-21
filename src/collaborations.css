@@ -1,4 +1,18 @@
 /* Collaboration archive and homepage selection */
+.archive.wrap { padding-top: 200px }
+.archive-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 100px }
+.archive-lead .project-heading { grid-column: 1 / -1 }
+.archive-intro {
+  grid-column: 2;
+  max-width: 52ch;
+  color: #3f3f3f;
+  font-family: "Forma DJR Text", "Helvetica Neue", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: inherit;
+  text-align: left;
+}
 .project-heading {
   display: flex;
   align-items: end;
@@ -7,6 +21,7 @@
   padding-bottom: clamp(32px, 4vw, 64px);
 }
 .project-heading .link { flex-shrink: 0 }
+.archive .project-heading { padding-bottom: 20px }
 .archive .project-heading h1, .project-detail .project-heading h1 {
   font-family: inherit;
   font-size: 13px;
@@ -14,6 +29,12 @@
 }
 .filters { display: flex; flex-wrap: wrap; gap: 0 var(--gap) }
 .filters button { min-height: 44px; color: #626262 }
+@media (min-width: 1021px) {
+  .archive .project-heading {
+    align-items: baseline;
+    padding-bottom: calc(20px - (44px - 13px * 1.05) / 2);
+  }
+}
 .filters [aria-pressed="true"], nav [aria-current] {
   color: var(--ink);
   text-decoration: underline;
@@ -60,6 +81,8 @@
   .filters button:hover { text-decoration: underline }
 }
 @media (max-width: 1020px) {
+  .archive-lead { grid-template-columns: 1fr }
+  .archive-intro { grid-column: 1 }
   .project-heading { flex-direction: column; align-items: start; gap: 12px; padding-bottom: 20px }
   .project-detail .project-heading { padding-block: 24px 32px; flex-direction: column-reverse }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }

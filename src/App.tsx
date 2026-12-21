@@ -305,7 +305,12 @@ export default function App() {
       <Header enquire={enquire} active={active} />
       {page === 'shop' && (
         <main className="textile-library wrap" aria-labelledby="page-title">
-          <h1 id="page-title">Shop</h1>
+          <div className="shop-lead">
+            <p className="shop-intro">
+              IRO IRO’s shop brings together handwoven textiles made from offcuts collected across Jaipur. Each cloth is woven in small batches by local artisans, carrying the colours, textures and stories of the materials it began with, ready to become something new.
+            </p>
+            <h1 id="page-title">Shop</h1>
+          </div>
           <Gallery select={selectCollection} />
         </main>
       )}

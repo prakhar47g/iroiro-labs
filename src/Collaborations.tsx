@@ -36,16 +36,21 @@ export function Collaborations() {
 
   return (
     <main className="archive wrap">
-      <div className="project-heading">
-        <h1>Collaborations</h1>
-        <div className="filters" role="group" aria-label="Filter collaborations">
-          {['All', ...categories].map(category => (
-            <button key={category} aria-pressed={category === filter} onClick={() => chooseCategory(category)}>
-              {category}
-            </button>
-          ))}
+      <div className="archive-lead">
+        <p className="archive-intro">
+          IRO IRO collaborates with studios, labels and organisations across fashion and living to give textile offcuts a second life. From first swatches to finished collections, each partnership begins with the materials already at hand and the stories they can carry.
+        </p>
+        <div className="project-heading">
+          <h1>Collaborations</h1>
+          <div className="filters" role="group" aria-label="Filter collaborations">
+            {['All', ...categories].map(category => (
+              <button key={category} aria-pressed={category === filter} onClick={() => chooseCategory(category)}>
+                {category}
+              </button>
+            ))}
+          </div>
+          <span className="visually-hidden" role="status">{visible.length} projects</span>
         </div>
-        <span className="visually-hidden" role="status">{visible.length} projects</span>
       </div>
       <ProjectGrid items={visible} />
     </main>
