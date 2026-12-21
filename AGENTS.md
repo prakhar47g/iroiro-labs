@@ -28,7 +28,7 @@ If `npm` is not found, install the current Node.js LTS version from [nodejs.org]
 - Textile content, labels, prices and weights: `src/content.ts`
 - Collaboration names, descriptions, categories and image lists: `src/projects.ts`
 - Photos and logos: `public/images/`
-- Textile Library page: `textile-library/index.html`
+- Shop page: `shop/index.html`
 
 For a new collaboration, ask the assistant to add it to `src/projects.ts` and put its photos in `public/images/collaborations/`. Use a distinct lowercase slug such as `sample-project`. Name its photos `sample-project-1.webp`, `sample-project-2.webp`, and so on. Include accurate text descriptions for the images so visitors using screen readers can understand them.
 

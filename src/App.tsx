@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Menu, X } from 'lucide-react'
 import { collections } from './content'
 import { archivePath, projects, projectName } from './projects'
-import { aboutPath, footerNav, libraryPath, mainNav, processPath, textileLibraryPath } from './navigation'
+import { aboutPath, footerNav, libraryPath, mainNav, processPath, shopPath } from './navigation'
 import { Collaborations, ProjectDetail, ProjectGrid } from './Collaborations'
 
 const email = 'studio@iroiro.in'
@@ -182,7 +182,7 @@ function Home({ selectCollection }: {
       <section className="wrap" id="textiles">
         <div className="section-heading">
           <h2>Textile collections</h2>
-          <a className="link" href={textileLibraryPath}>View textile library</a>
+          <a className="link" href={shopPath}>View textile library</a>
         </div>
         <Gallery select={selectCollection} />
       </section>
@@ -266,13 +266,13 @@ type Panel = { type: 'collection', index: number } | { type: 'enquiry', topic: s
 
 const path = window.location.pathname.replace(/\/(index\.html)?$/, '') + '/'
 const project = projects.find(item => path === archivePath + item.slug + '/')
-const page = path === textileLibraryPath ? 'textile-library'
+const page = path === shopPath ? 'shop'
   : path === libraryPath ? 'library'
   : path === aboutPath ? 'about'
   : path === processPath ? 'process'
   : project || path.startsWith(archivePath) ? 'collaborations'
   : 'home'
-const active = page === 'textile-library' || page === 'library' ? 'Textile'
+const active = page === 'shop' || page === 'library' ? 'Textile'
   : page === 'collaborations' ? 'Collaborations'
   : page === 'about' || page === 'process' ? 'About'
   : undefined
@@ -292,6 +292,7 @@ export default function App() {
     if (!import.meta.env.DEV) return
     const title = page === 'collaborations'
       ? project ? projectName(project) + ' — ' + project.title : 'Collaborations'
+      : page === 'shop' ? 'Shop'
       : page === 'library' ? 'Library'
       : page === 'about' ? 'About'
       : page === 'process' ? 'Process'
@@ -302,9 +303,9 @@ export default function App() {
   return (
     <div id="top" className={pageClass}>
       <Header enquire={enquire} active={active} />
-      {page === 'textile-library' && (
+      {page === 'shop' && (
         <main className="textile-library wrap" aria-labelledby="page-title">
-          <h1 id="page-title">Textile Library</h1>
+          <h1 id="page-title">Shop</h1>
           <Gallery select={selectCollection} />
         </main>
       )}

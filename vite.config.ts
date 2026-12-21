@@ -35,7 +35,7 @@ export default defineConfig({
   ],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'textile-library/index.html'],
+      input: ['index.html', 'shop/index.html'],
     },
   },
 })

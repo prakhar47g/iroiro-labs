@@ -2,7 +2,7 @@
 
 Independent React, TypeScript and Vite site. Run `npm ci` and `npm run dev` in this directory. `npm run build` checks types and produces static files in `dist/`. Use `npm run preview` to inspect the build.
 
-The homepage links to the Textile Library and Collaborations. Fabric previews open in dialogs. The project form prepares a draft in the visitor’s email application, addressed to studio@iroiro.in. The site stores no submissions and has no checkout or Shopify API dependency.
+The homepage links to Shop and Collaborations. Fabric previews open in dialogs. The project form prepares a draft in the visitor’s email application, addressed to studio@iroiro.in. The site stores no submissions and has no checkout or Shopify API dependency.
 
 ## Collaborations
 

@@ -1,6 +1,6 @@
 import { archivePath } from './projects.ts'
 
-export const textileLibraryPath = '/textile-library/'
+export const shopPath = '/shop/'
 export const libraryPath = '/library/'
 export const aboutPath = '/about/'
 export const processPath = '/about/process/'
@@ -19,9 +19,9 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   {
     label: 'Textile',
-    href: textileLibraryPath,
+    href: shopPath,
     children: [
-      { label: 'Shop', href: textileLibraryPath },
+      { label: 'Shop', href: shopPath },
       { label: 'Library', href: libraryPath },
     ],
   },
@@ -43,7 +43,7 @@ export const mainNav: NavItem[] = [
 ]
 
 export const footerNav: NavLink[] = [
-  { label: 'Shop', href: textileLibraryPath },
+  { label: 'Shop', href: shopPath },
   { label: 'Library', href: libraryPath },
   { label: 'Collaborations', href: archivePath },
   { label: 'About', href: aboutPath },
