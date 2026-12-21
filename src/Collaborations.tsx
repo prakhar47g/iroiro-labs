@@ -52,8 +52,7 @@ export function Collaborations() {
   )
 }
 
-export function ProjectDetail({ project, enquire }: { project: Project, enquire: (topic: string) => void }) {
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
+export function ProjectDetail({ project }: { project: Project }) {
   const single = project.photos.length === 1
 
   return (
@@ -76,7 +75,6 @@ export function ProjectDetail({ project, enquire }: { project: Project, enquire:
           </div>
           <div>
             <p>{project.story}</p>
-            <button className="link" onClick={() => enquire('Project enquiry — ' + project.title)}>Work with us</button>
           </div>
         </div>
         {project.photos.length > 2 && (
@@ -87,13 +85,6 @@ export function ProjectDetail({ project, enquire }: { project: Project, enquire:
           </div>
         )}
       </article>
-      <div className="project-end wrap">
-        <a className="link" href={archivePath}>All collaborations</a>
-        <a href={archivePath + next.slug + '/'} className="next-project">
-          <img src={projectImage(next)} alt="" style={{ objectPosition: next.focus }} loading="lazy" />
-          <span>Next collaboration<strong>{next.partner}</strong></span>
-        </a>
-      </div>
     </main>
   )
 }

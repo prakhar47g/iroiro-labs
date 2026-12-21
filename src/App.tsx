@@ -1,48 +1,118 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Menu, X } from 'lucide-react'
-import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'motion/react'
 import { collections } from './content'
 import { archivePath, projects, projectName } from './projects'
+import { aboutPath, footerNav, libraryPath, mainNav, processPath, textileLibraryPath } from './navigation'
 import { Collaborations, ProjectDetail, ProjectGrid } from './Collaborations'
 
 const email = 'studio@iroiro.in'
-const textileLibraryPath = '/textile-library/'
-const nav = [
-  ['Textile Library', textileLibraryPath],
-  ['Collaborations', archivePath],
-  ['Research', '/#research'],
-  ['About', '/#about'],
-]
 
 function Header({ enquire, active }: { enquire: () => void, active?: string }) {
   const [open, setOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [groupOffsets, setGroupOffsets] = useState<Record<string, number>>({})
+  const headerRef = useRef<HTMLElement>(null)
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const toggle = useRef<HTMLButtonElement>(null)
+  const groups = mainNav.filter(item => item.children)
+  const closeMenus = () => {
+    setOpen(false)
+    setMenuOpen(false)
+  }
+
+  useEffect(() => {
+    let active = true
+    const measure = () => {
+      const header = headerRef.current
+      if (!header || !active) return
+      const headerLeft = header.getBoundingClientRect().left
+      const next: Record<string, number> = {}
+      for (const item of groups) {
+        const link = linkRefs.current[item.label]
+        if (link) next[item.label] = link.getBoundingClientRect().left - headerLeft
+      }
+      setGroupOffsets(next)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    document.fonts?.ready.then(measure)
+    return () => {
+      active = false
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
 
   return (
-    <header onKeyDown={event => {
-      if (event.key === 'Escape' && open) {
-        setOpen(false)
-        toggle.current?.focus()
+    <header ref={headerRef} onKeyDown={event => {
+      if (event.key === 'Escape' && (open || menuOpen)) {
+        if (open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+        setMenuOpen(false)
       }
     }} onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
-    }}>
-      <a className="header-logo" href={active ? '/' : '#top'} aria-label="IRO IRO home" onClick={() => setOpen(false)}>
+      if (!event.currentTarget.contains(event.relatedTarget)) closeMenus()
+    }} onMouseLeave={() => setMenuOpen(false)}>
+      <a className="header-logo" href={active ? '/' : '#top'} aria-label="IRO IRO home" onClick={closeMenus}
+        onMouseEnter={() => setMenuOpen(false)} onFocus={() => setMenuOpen(false)}>
         <img src="/logo.svg" alt="" />
       </a>
       <button ref={toggle} className="toggle" aria-controls="nav" aria-expanded={open}
-        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => {
+          setMenuOpen(false)
+          setOpen(!open)
+        }}>
         {open ? <X /> : <Menu />}
       </button>
-      <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
-        {nav.map(([label, href]) =>
-          <a key={href} href={href} aria-current={href === active ? 'page' : undefined}
-            onClick={() => setOpen(false)}>{label}</a>
-        )}
+      <nav id="nav" className={open ? 'open' : ''} aria-label="Main" onMouseLeave={() => setMenuOpen(false)}>
+        <ul className="nav-list">
+          {mainNav.map(item =>
+            <li key={item.label} className="nav-item" onMouseEnter={() => {
+              if (item.children) setMenuOpen(true)
+            }}>
+              <a ref={element => { linkRefs.current[item.label] = element }}
+                className="nav-link" href={item.href}
+                aria-current={active === item.label ? 'page' : undefined}
+                onFocus={() => {
+                  if (item.children) setMenuOpen(true)
+                }}
+                onClick={closeMenus}>{item.label}</a>
+              {item.children && (
+                <ul className="nav-children">
+                  {item.children.map(child =>
+                    <li key={child.href}><a href={child.href} onClick={closeMenus}>{child.label}</a></li>
+                  )}
+                </ul>
+              )}
+            </li>
+          )}
+          <li className="nav-item" onMouseEnter={() => setMenuOpen(false)}>
+            <button className="link contact" onClick={() => { closeMenus(); enquire() }}
+              onMouseEnter={() => setMenuOpen(false)} onFocus={() => setMenuOpen(false)}>
+              Work with us
+            </button>
+          </li>
+        </ul>
+        <div className={`mega-menu${menuOpen ? ' open' : ''}`}>
+          <div className="mega-groups">
+            {groups.map((item, index) => {
+              const left = groupOffsets[item.label] ?? 0
+              const nextLeft = index < groups.length - 1 ? groupOffsets[groups[index + 1].label] : undefined
+              return (
+                <div key={item.label} className="mega-group" style={{
+                  marginLeft: index === 0 ? left : undefined,
+                  width: nextLeft === undefined ? undefined : Math.max(0, nextLeft - left),
+                }}>
+                  {item.children?.map(child =>
+                    <a key={child.href} href={child.href} onClick={closeMenus}>{child.label}</a>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
       </nav>
-      <button className="link contact" onClick={() => { setOpen(false); enquire() }}>
-        Work with us
-      </button>
     </header>
   )
 }
@@ -52,56 +122,13 @@ const heroCopy = {
   studio: 'In our studio, a scrap of colour can set the rhythm of a stripe. A change in the weave can give the same material an entirely different weight and drape.',
   closing: 'We design textiles for fashion and interiors that still carry the character of the cloth they came from.',
 }
-const fullHeroCopy = Object.values(heroCopy).join(' ')
-const heroLetterCount = Array.from(fullHeroCopy).length
-
-function HeroLetter({ character, index, progress }: {
-  character: string
-  index: number
-  progress: MotionValue<number>
-}) {
-  const duration = heroLetterCount > 1 ? 2 / (heroLetterCount - 1) : 1
-  const start = heroLetterCount > 1
-    ? (index / (heroLetterCount - 1)) * (1 - duration) * 0.85
-    : 0
-  const end = Math.min(1, start + duration)
-  const color = useTransform(progress, [start, end], ['#6f6f6f', '#0f0e0e'])
-
-  return <motion.span style={{ '--intro-letter-color': color } as MotionStyle}>{character}</motion.span>
-}
-
-function HeroCopySegment({ text, offset, progress }: {
-  text: string
-  offset: number
-  progress: MotionValue<number>
-}) {
-  return <>{Array.from(text).map((character, index) => (
-    <HeroLetter key={index} character={character} index={offset + index} progress={progress} />
-  ))}</>
-}
-
 function Hero() {
-  const paragraph = useRef<HTMLParagraphElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: paragraph,
-    offset: ['start end', 'end start'],
-  })
-  const studioOffset = Array.from(heroCopy.opening).length + 1
-  const closingOffset = studioOffset + Array.from(heroCopy.studio).length + 1
-
   return (
     <section id="research" className="hero wrap" aria-label="Studio introduction">
-      <p ref={paragraph}>
-        <span className="visually-hidden">{fullHeroCopy}</span>
-        <span aria-hidden="true">
-          <span className="hero-opening">
-            <HeroCopySegment text={heroCopy.opening} offset={0} progress={scrollYProgress} />
-          </span>{' '}
-          <HeroCopySegment text={heroCopy.studio} offset={studioOffset} progress={scrollYProgress} />{' '}
-          <span className="hero-closing">
-            <HeroCopySegment text={heroCopy.closing} offset={closingOffset} progress={scrollYProgress} />
-          </span>
-        </span>
+      <p>
+        <span className="hero-opening">{heroCopy.opening}</span>{' '}
+        {heroCopy.studio}{' '}
+        <span className="hero-closing">{heroCopy.closing}</span>
       </p>
     </section>
   )
@@ -151,12 +178,6 @@ function Home({ selectCollection }: {
 
   return (
     <main>
-      <section className="hero-image" aria-labelledby="page-title">
-        <img src="/images/heather-and-cloth.webp" alt="A field of purple heather beside folds of dark woven cloth" fetchPriority="high" />
-        <div className="hero-caption">
-          <h1 className="hero-image-title" id="page-title">Waste is a starting point</h1>
-        </div>
-      </section>
       <Hero />
       <section className="wrap" id="textiles">
         <div className="section-heading">
@@ -167,7 +188,7 @@ function Home({ selectCollection }: {
       </section>
       <section className="wrap" id="projects">
         <div className="section-heading">
-          <h2>Selected collaborations</h2>
+          <h2>Collaborations</h2>
           <a className="link" href={archivePath}>View all</a>
         </div>
         <ProjectGrid items={projects.slice(0, 3)} />
@@ -220,7 +241,7 @@ function Footer({ enquire }: { enquire: () => void }) {
         <a className="logo" href={active ? '/' : '#top'}><img src="/logo.svg" alt="IRO IRO home" /></a>
         <div>
           <h2>Studio</h2>
-          {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          {footerNav.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
         </div>
         <address>
           <h2>Jaipur, India</h2>
@@ -236,7 +257,6 @@ function Footer({ enquire }: { enquire: () => void }) {
       </div>
       <div className="bottom">
         <span>© IRO IRO Labs</span>
-        <a className="link" href="#top">Back to top</a>
       </div>
     </footer>
   )
@@ -246,7 +266,21 @@ type Panel = { type: 'collection', index: number } | { type: 'enquiry', topic: s
 
 const path = window.location.pathname.replace(/\/(index\.html)?$/, '') + '/'
 const project = projects.find(item => path === archivePath + item.slug + '/')
-const active = path === textileLibraryPath ? textileLibraryPath : path.startsWith(archivePath) ? archivePath : undefined
+const page = path === textileLibraryPath ? 'textile-library'
+  : path === libraryPath ? 'library'
+  : path === aboutPath ? 'about'
+  : path === processPath ? 'process'
+  : project || path.startsWith(archivePath) ? 'collaborations'
+  : 'home'
+const active = page === 'textile-library' || page === 'library' ? 'Textile'
+  : page === 'collaborations' ? 'Collaborations'
+  : page === 'about' || page === 'process' ? 'About'
+  : undefined
+const pageClass = page === 'home' ? 'home-page'
+  : page === 'collaborations' ? 'collaborations-page'
+  : page === 'library' ? 'library-page'
+  : page === 'about' || page === 'process' ? 'about-page'
+  : undefined
 
 export default function App() {
   const [panel, setPanel] = useState<Panel | null>(null)
@@ -255,24 +289,31 @@ export default function App() {
   const item = panel?.type === 'collection' ? collections[panel.index] : null
 
   useEffect(() => {
-    if (import.meta.env.DEV && active === archivePath) {
-      const title = project ? projectName(project) + ' — ' + project.title : 'Collaborations'
-      document.title = title + ' — IRO IRO Labs'
-    }
+    if (!import.meta.env.DEV) return
+    const title = page === 'collaborations'
+      ? project ? projectName(project) + ' — ' + project.title : 'Collaborations'
+      : page === 'library' ? 'Library'
+      : page === 'about' ? 'About'
+      : page === 'process' ? 'Process'
+      : null
+    if (title) document.title = title + ' — IRO IRO Labs'
   }, [])
 
   return (
-    <div id="top" className={active === archivePath ? 'collaborations-page' : active ? undefined : 'home-page'}>
+    <div id="top" className={pageClass}>
       <Header enquire={enquire} active={active} />
-      {active === textileLibraryPath && (
+      {page === 'textile-library' && (
         <main className="textile-library wrap" aria-labelledby="page-title">
           <h1 id="page-title">Textile Library</h1>
           <Gallery select={selectCollection} />
         </main>
       )}
-      {project && <ProjectDetail project={project} enquire={enquire} />}
-      {active === archivePath && !project && <Collaborations />}
-      {!active && <Home selectCollection={selectCollection} />}
+      {page === 'library' && <main className="wrap empty-page" aria-label="Library" />}
+      {page === 'about' && <main className="wrap empty-page" aria-label="About" />}
+      {page === 'process' && <main className="wrap empty-page" aria-label="Process" />}
+      {page === 'collaborations' && project && <ProjectDetail project={project} />}
+      {page === 'collaborations' && !project && <Collaborations />}
+      {page === 'home' && <Home selectCollection={selectCollection} />}
       <Footer enquire={enquire} />
       {panel && (
         <Modal key={panel.type} close={() => setPanel(null)}>

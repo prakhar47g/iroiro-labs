@@ -7,10 +7,14 @@
   padding-bottom: clamp(32px, 4vw, 64px);
 }
 .project-heading .link { flex-shrink: 0 }
-.archive .project-heading h1 { font-size: 13px }
+.archive .project-heading h1, .project-detail .project-heading h1 {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: inherit;
+}
 .filters { display: flex; flex-wrap: wrap; gap: 0 var(--gap) }
 .filters button { min-height: 44px; color: #626262 }
-.filters [aria-pressed="true"], .collaborations-page nav [aria-current] {
+.filters [aria-pressed="true"], nav [aria-current] {
   color: var(--ink);
   text-decoration: underline;
 }
@@ -37,13 +41,12 @@
 .project-spread img { aspect-ratio: 1; object-position: center 36% }
 .project-spread img + img { object-position: center top }
 .project-copy { gap: var(--gap) }
-.project-copy :is(h2, p), .next-project strong {
+.project-copy :is(h2, p) {
   font: 400 clamp(20px, 2vw, 30px)/1.35 "Forma DJR Text", "Helvetica Neue", sans-serif;
   letter-spacing: .01em;
 }
 .project-copy p { max-width: 42ch }
 .project-copy h2 { margin-bottom: 8px }
-.project-copy .link { margin-top: 20px }
 .project-studies { align-items: center; gap: var(--gap); padding-inline: var(--gutter) }
 .project-studies img { max-height: 85svh; object-fit: contain }
 .project-studies img:only-child { grid-column: 1/-1; width: min(100%, 900px); justify-self: center }
@@ -52,13 +55,9 @@
 .single-photo .project-spread img { aspect-ratio: 4/5; object-position: center }
 .single-photo .project-copy { padding-inline: 6vw }
 .single-photo .project-copy p { font-size: clamp(16px, 1.4vw, 22px) }
-.project-end, .next-project { display: flex; align-items: center; gap: var(--gap) }
-.project-end { justify-content: space-between }
-.next-project img { width: clamp(80px, 9vw, 136px); aspect-ratio: 4/5 }
-.next-project strong { display: block; margin-top: 8px }
 @media (hover:hover) {
   .project-card:hover img { transform: scale(1.025) }
-  .filters button:hover, .next-project:hover strong { text-decoration: underline }
+  .filters button:hover { text-decoration: underline }
 }
 @media (max-width: 1020px) {
   .project-heading { flex-direction: column; align-items: start; gap: 12px; padding-bottom: 20px }
@@ -73,9 +72,6 @@
   .single-photo .project-copy { padding-inline: var(--gutter) }
   .project-copy h2 { margin-bottom: 2px }
   .project-copy p { font-size: 18px }
-  .project-end { align-items: start; flex-direction: column-reverse; gap: 24px }
-  .next-project { width: 100% }
-  .next-project span { flex: 1 }
 }
 @media (max-width: 540px) {
   .project-studies { grid-template-columns: 1fr }
